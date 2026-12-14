@@ -1,11 +1,11 @@
 {
   "model_name": "XGBoost (Tuned)",
   "dataset_rows_raw": 8980,
-  "dataset_rows_clean": 7752,
+  "dataset_rows_clean": 7692,
   "split_sizes": {
-    "train": 6201,
-    "validation": 775,
-    "test": 776
+    "train": 6153,
+    "validation": 769,
+    "test": 770
   },
   "feature_order": [
     "kamar_tidur",
@@ -86,140 +86,140 @@
   },
   "best_params": {
     "subsample": 0.85,
-    "reg_lambda": 1.0,
+    "reg_lambda": 1.5,
     "reg_alpha": 0.1,
-    "n_estimators": 950,
+    "n_estimators": 1050,
     "min_child_weight": 3,
     "max_depth": 9,
-    "learning_rate": 0.03,
+    "learning_rate": 0.025,
     "colsample_bytree": 0.85
   },
   "cv_comparison": [
     {
       "Model": "XGBoost",
-      "RMSE Train (log)": 0.2591,
-      "RMSE log (CV mean)": 0.3263,
-      "RMSE log (CV std)": 0.0085,
-      "MAE log (CV mean)": 0.2136,
-      "R2 (CV mean)": 0.7548,
-      "Val MAE (Rp juta)": 651.9526
+      "RMSE Train (log)": 0.2284,
+      "RMSE log (CV mean)": 0.3135,
+      "RMSE log (CV std)": 0.0084,
+      "MAE log (CV mean)": 0.2087,
+      "R2 (CV mean)": 0.7708,
+      "Val MAE (Rp juta)": 557.5506
     },
     {
       "Model": "Random Forest",
-      "RMSE Train (log)": 0.2165,
-      "RMSE log (CV mean)": 0.3274,
-      "RMSE log (CV std)": 0.0088,
-      "MAE log (CV mean)": 0.2146,
-      "R2 (CV mean)": 0.7531,
-      "Val MAE (Rp juta)": 644.2519
+      "RMSE Train (log)": 0.188,
+      "RMSE log (CV mean)": 0.3149,
+      "RMSE log (CV std)": 0.0115,
+      "MAE log (CV mean)": 0.211,
+      "R2 (CV mean)": 0.7687,
+      "Val MAE (Rp juta)": 559.1255
     },
     {
       "Model": "Gradient Boosting",
-      "RMSE Train (log)": 0.2959,
-      "RMSE log (CV mean)": 0.3343,
-      "RMSE log (CV std)": 0.0083,
-      "MAE log (CV mean)": 0.2318,
-      "R2 (CV mean)": 0.7426,
-      "Val MAE (Rp juta)": 688.148
+      "RMSE Train (log)": 0.2778,
+      "RMSE log (CV mean)": 0.3211,
+      "RMSE log (CV std)": 0.0095,
+      "MAE log (CV mean)": 0.2273,
+      "R2 (CV mean)": 0.7595,
+      "Val MAE (Rp juta)": 602.0129
     },
     {
       "Model": "SVR (RBF)",
-      "RMSE Train (log)": 0.2734,
-      "RMSE log (CV mean)": 0.3413,
-      "RMSE log (CV std)": 0.0083,
-      "MAE log (CV mean)": 0.2321,
-      "R2 (CV mean)": 0.7315,
-      "Val MAE (Rp juta)": 728.3648
-    },
-    {
-      "Model": "Decision Tree",
-      "RMSE Train (log)": 0.2871,
-      "RMSE log (CV mean)": 0.3837,
-      "RMSE log (CV std)": 0.0097,
-      "MAE log (CV mean)": 0.2615,
-      "R2 (CV mean)": 0.6607,
-      "Val MAE (Rp juta)": 769.4104
-    },
-    {
-      "Model": "KNN Regressor",
-      "RMSE Train (log)": 0.0958,
-      "RMSE log (CV mean)": 0.3758,
-      "RMSE log (CV std)": 0.0143,
-      "MAE log (CV mean)": 0.2713,
-      "R2 (CV mean)": 0.6748,
-      "Val MAE (Rp juta)": 823.2892
+      "RMSE Train (log)": 0.2775,
+      "RMSE log (CV mean)": 0.329,
+      "RMSE log (CV std)": 0.0095,
+      "MAE log (CV mean)": 0.2289,
+      "R2 (CV mean)": 0.7474,
+      "Val MAE (Rp juta)": 632.0424
     },
     {
       "Model": "Ridge Regression",
-      "RMSE Train (log)": 0.3783,
-      "RMSE log (CV mean)": 0.383,
-      "RMSE log (CV std)": 0.0143,
-      "MAE log (CV mean)": 0.2741,
-      "R2 (CV mean)": 0.662,
-      "Val MAE (Rp juta)": 827.8893
+      "RMSE Train (log)": 0.3342,
+      "RMSE log (CV mean)": 0.3406,
+      "RMSE log (CV std)": 0.0114,
+      "MAE log (CV mean)": 0.245,
+      "R2 (CV mean)": 0.7294,
+      "Val MAE (Rp juta)": 670.0242
+    },
+    {
+      "Model": "Decision Tree",
+      "RMSE Train (log)": 0.2592,
+      "RMSE log (CV mean)": 0.3679,
+      "RMSE log (CV std)": 0.0109,
+      "MAE log (CV mean)": 0.2555,
+      "R2 (CV mean)": 0.6842,
+      "Val MAE (Rp juta)": 711.5222
+    },
+    {
+      "Model": "KNN Regressor",
+      "RMSE Train (log)": 0.0782,
+      "RMSE log (CV mean)": 0.3534,
+      "RMSE log (CV std)": 0.0096,
+      "MAE log (CV mean)": 0.2556,
+      "R2 (CV mean)": 0.709,
+      "Val MAE (Rp juta)": 701.2049
     },
     {
       "Model": "Baseline (Median)",
-      "RMSE Train (log)": 0.6653,
-      "RMSE log (CV mean)": 0.6653,
-      "RMSE log (CV std)": 0.0128,
-      "MAE log (CV mean)": 0.5278,
-      "R2 (CV mean)": -0.0193,
-      "Val MAE (Rp juta)": 1474.6168
+      "RMSE Train (log)": 0.6619,
+      "RMSE log (CV mean)": 0.6622,
+      "RMSE log (CV std)": 0.0153,
+      "MAE log (CV mean)": 0.5259,
+      "R2 (CV mean)": -0.0215,
+      "Val MAE (Rp juta)": 1435.7412
     }
   ],
   "evaluation": {
-    "mae_juta": 624.38,
-    "medae_juta": 251.72,
-    "rmse_juta": 1238.18,
-    "mape_pct": 21.97,
-    "r2_log": 0.7633,
-    "r2_rp": 0.7468,
-    "baseline_mae_juta": 1546.72,
-    "before_tuning_mae_juta": 639.99,
-    "improvement_vs_baseline_pct": 59.63,
-    "val_mae_juta": 627.15
+    "mae_juta": 472.82,
+    "medae_juta": 212.68,
+    "rmse_juta": 948.07,
+    "mape_pct": 17.57,
+    "r2_log": 0.8351,
+    "r2_rp": 0.7826,
+    "baseline_mae_juta": 1299.71,
+    "before_tuning_mae_juta": 499.61,
+    "improvement_vs_baseline_pct": 63.62,
+    "val_mae_juta": 530.08
   },
   "top_features": [
     {
       "fitur": "luas_tanah",
-      "importance": 0.1968
+      "importance": 0.2982
     },
     {
       "fitur": "luas_bangunan",
-      "importance": 0.1783
+      "importance": 0.1035
     },
     {
       "fitur": "lokasi",
-      "importance": 0.0724
+      "importance": 0.0571
     },
     {
       "fitur": "kamar_mandi",
-      "importance": 0.0249
-    },
-    {
-      "fitur": "rasio_bangunan_tanah",
-      "importance": 0.0176
+      "importance": 0.0375
     },
     {
       "fitur": "daya_listrik",
-      "importance": 0.0118
+      "importance": 0.0178
+    },
+    {
+      "fitur": "lantai",
+      "importance": 0.0091
+    },
+    {
+      "fitur": "rasio_bangunan_tanah",
+      "importance": 0.0089
+    },
+    {
+      "fitur": "kamar_tidur",
+      "importance": 0.0081
     },
     {
       "fitur": "total_kamar",
-      "importance": 0.0101
+      "importance": 0.003
     },
     {
       "fitur": "kondisi_properti",
-      "importance": 0.0046
-    },
-    {
-      "fitur": "sertifikat",
-      "importance": 0.0038
-    },
-    {
-      "fitur": "hadap",
-      "importance": 0.0019
+      "importance": 0.0028
     }
   ],
   "kecamatan_stats": {
@@ -232,11 +232,11 @@
       "median_m2_juta": 7.54
     },
     "benowo": {
-      "count": 101,
+      "count": 100,
       "wilayah": "Barat",
       "median_juta": 1100.0,
-      "q1_juta": 790.0,
-      "q3_juta": 1700.0,
+      "q1_juta": 797.5,
+      "q3_juta": 1725.0,
       "median_m2_juta": 11.21
     },
     "bubutan": {
@@ -248,12 +248,12 @@
       "median_m2_juta": 11.35
     },
     "dukuh pakis": {
-      "count": 322,
+      "count": 314,
       "wilayah": "Barat",
-      "median_juta": 4650.0,
-      "q1_juta": 2700.0,
-      "q3_juta": 7500.0,
-      "median_m2_juta": 18.44
+      "median_juta": 4600.0,
+      "q1_juta": 2625.0,
+      "q3_juta": 7497.5,
+      "median_m2_juta": 18.33
     },
     "gayungan": {
       "count": 213,
@@ -272,12 +272,12 @@
       "median_m2_juta": 21.14
     },
     "gubeng": {
-      "count": 228,
+      "count": 225,
       "wilayah": "Timur",
       "median_juta": 2800.0,
       "q1_juta": 1700.0,
-      "q3_juta": 5125.0,
-      "median_m2_juta": 14.14
+      "q3_juta": 5000.0,
+      "median_m2_juta": 13.94
     },
     "jambangan": {
       "count": 68,
@@ -304,11 +304,11 @@
       "median_m2_juta": 10.6
     },
     "lakarsantri": {
-      "count": 233,
+      "count": 232,
       "wilayah": "Barat",
       "median_juta": 2300.0,
-      "q1_juta": 1300.0,
-      "q3_juta": 4000.0,
+      "q1_juta": 1337.5,
+      "q3_juta": 4050.0,
       "median_m2_juta": 16.0
     },
     "mulyorejo": {
@@ -336,9 +336,9 @@
       "median_m2_juta": 12.21
     },
     "sambikerep": {
-      "count": 462,
+      "count": 460,
       "wilayah": "Barat",
-      "median_juta": 2650.0,
+      "median_juta": 2675.0,
       "q1_juta": 1900.0,
       "q3_juta": 4500.0,
       "median_m2_juta": 16.67
@@ -392,7 +392,7 @@
       "median_m2_juta": 10.88
     },
     "tandes": {
-      "count": 178,
+      "count": 177,
       "wilayah": "Barat",
       "median_juta": 2000.0,
       "q1_juta": 1350.0,
@@ -400,27 +400,27 @@
       "median_m2_juta": 15.71
     },
     "tegalsari": {
-      "count": 35,
+      "count": 32,
       "wilayah": "Pusat",
-      "median_juta": 11000.0,
-      "q1_juta": 7495.0,
-      "q3_juta": 12500.0,
-      "median_m2_juta": 26.04
+      "median_juta": 10000.0,
+      "q1_juta": 7242.5,
+      "q3_juta": 12125.0,
+      "median_m2_juta": 25.88
     },
     "tenggilis mejoyo": {
-      "count": 348,
+      "count": 347,
       "wilayah": "Timur",
       "median_juta": 2300.0,
-      "q1_juta": 1737.5,
-      "q3_juta": 3425.0,
+      "q1_juta": 1725.0,
+      "q3_juta": 3350.0,
       "median_m2_juta": 13.33
     },
     "wiyung": {
-      "count": 1308,
+      "count": 1269,
       "wilayah": "Barat",
-      "median_juta": 2440.0,
+      "median_juta": 2400.0,
       "q1_juta": 1500.0,
-      "q3_juta": 3800.0,
+      "q3_juta": 3750.0,
       "median_m2_juta": 15.0
     },
     "wonocolo": {
@@ -432,12 +432,12 @@
       "median_m2_juta": 12.57
     },
     "wonokromo": {
-      "count": 58,
+      "count": 57,
       "wilayah": "Selatan",
       "median_juta": 2700.0,
-      "q1_juta": 1295.0,
-      "q3_juta": 5687.5,
-      "median_m2_juta": 13.39
+      "q1_juta": 1290.0,
+      "q3_juta": 5500.0,
+      "median_m2_juta": 13.33
     }
   },
   "kategori_opsi": {
@@ -460,13 +460,13 @@
       "Semi Furnished"
     ],
     "hadap": [
-      "Timur Laut",
-      "Barat",
-      "Barat Daya",
       "Utara",
-      "Selatan",
-      "Timur",
+      "Timur Laut",
+      "Barat Daya",
       "Tenggara",
+      "Barat",
+      "Timur",
+      "Selatan",
       "Barat Laut"
     ],
     "terjangkau_internet": [
@@ -487,8 +487,8 @@
       "Sumur Pompa"
     ],
     "hook": [
-      "Tidak",
-      "Ya"
+      "Ya",
+      "Tidak"
     ],
     "kondisi_properti": [
       "Baru",
