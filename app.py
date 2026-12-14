@@ -20,210 +20,281 @@ META_PATH = BASE_DIR / "artifacts" / "model_metadata.json"
 OPT_KOSONG = "Tidak Diketahui (Otomatis Sistem)"
 
 # ==============================================================================
-# GAYA VISUAL MINIMALIS ARSITEKTURAL (Warm Stone #E6E5DF + Forest Green #2F4538)
+# GAYA VISUAL NEO-BRUTALISM MINIMALIS
 # ==============================================================================
-CUSTOM_CSS = """
+NEO_BRUTAL_CSS = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
 :root {
-    --bg-stone: #E6E5DF;
-    --bg-ivory: #F2F1EC;
-    --card-white: #FAF9F6;
-    --forest-dark: #2F4538;
-    --sage-mid: #4C6B59;
-    --sage-soft: #7E9987;
-    --sage-pale: #AFC1B3;
-    --ink-dark: #2B302C;
-    --ink-muted: #5A625C;
-    --hairline: #C9CCC4;
+    --nb-bg: #F4F3EE;
+    --nb-sidebar: #EAE8E0;
+    --nb-surface: #FFFFFF;
+    --nb-sage-tint: #DCE5DF;
+    --nb-sand-tint: #EDE8D7;
+    --nb-forest: #2F4538;
+    --nb-sage: #4C6B59;
+    --nb-ink: #161A17;
+    --nb-muted: #4A514C;
 }
 
-.stApp {
-    background-color: var(--bg-stone);
-    color: var(--ink-dark);
+html, body, .stApp {
+    background-color: var(--nb-bg);
+    background-image: radial-gradient(#CFCCC0 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--nb-ink);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 section[data-testid="stSidebar"] {
-    background-color: var(--bg-ivory);
-    border-right: 1px solid var(--hairline);
+    background-color: var(--nb-sidebar);
+    border-right: 2px solid var(--nb-ink);
 }
 
 .block-container {
-    padding-top: 1.8rem;
+    padding-top: 1.7rem;
     padding-bottom: 2.5rem;
-    max-width: 1320px;
+    max-width: 1340px;
 }
 
-/* Hilangkan tombol + / - pada seluruh input angka */
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--nb-ink) !important;
+    letter-spacing: -0.02em;
+}
+
+/* Hilangkan tombol + / - pada input angka */
 [data-testid="stNumberInputStepDown"],
 [data-testid="stNumberInputStepUp"],
 [data-testid="stNumberInput"] button {
     display: none !important;
 }
 
-/* Styling kontainer Streamlit native agar rapi tanpa kotak HTML terpisah */
+/* Styling input, selectbox, multiselect bergaya neo-brutalist tajam */
+div[data-baseweb="select"] > div,
+div[data-testid="stNumberInput"] > div > div {
+    background-color: var(--nb-surface) !important;
+    border: 2px solid var(--nb-ink) !important;
+    border-radius: 4px !important;
+    box-shadow: 2px 2px 0px var(--nb-ink) !important;
+}
+
+div[data-baseweb="select"] > div:focus-within,
+div[data-testid="stNumberInput"] > div > div:focus-within {
+    box-shadow: 3px 3px 0px var(--nb-forest) !important;
+    border-color: var(--nb-forest) !important;
+}
+
+/* Kontainer border native Streamlit dengan hard shadow */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: var(--card-white);
-    border: 1px solid var(--hairline) !important;
-    border-radius: 16px !important;
-    padding: 0.35rem 0.5rem;
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink) !important;
+    border-radius: 6px !important;
+    box-shadow: 5px 5px 0px var(--nb-ink);
+    padding: 0.45rem 0.65rem;
 }
 
-.ppt-pill {
-    display: inline-block;
-    padding: 4px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--sage-mid);
-    color: var(--forest-dark);
-    background-color: var(--card-white);
-    font-size: 0.76rem;
+/* Navigasi sidebar neo-brutalist */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-radius: 4px;
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.45rem;
+    box-shadow: 3px 3px 0px var(--nb-ink);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background-color: var(--nb-sand-tint);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--nb-ink);
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background-color: var(--nb-forest) !important;
+    color: #FFFFFF !important;
+    box-shadow: 4px 4px 0px var(--nb-ink) !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.nb-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--nb-sand-tint);
+    border: 2px solid var(--nb-ink);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0px var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
     text-transform: uppercase;
-    margin-bottom: 0.55rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.7rem;
 }
 
-.hero-banner {
-    background: linear-gradient(135deg, #FAF9F6 0%, #EFECE3 100%);
-    border: 1px solid var(--hairline);
-    border-radius: 18px;
-    padding: 1.9rem 2.1rem;
-    margin-bottom: 1.25rem;
+.nb-hero {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0px var(--nb-ink);
+    padding: 1.85rem 2rem;
+    margin-bottom: 1.4rem;
 }
 
-.hero-title {
-    font-size: 1.9rem;
+.nb-hero-title {
+    font-size: 2.05rem;
     font-weight: 700;
-    color: var(--forest-dark);
-    line-height: 1.24;
-    margin: 0.25rem 0 0.6rem 0;
+    color: var(--nb-ink);
+    line-height: 1.18;
+    margin: 0.15rem 0 0.65rem 0;
 }
 
-.hero-sub {
-    font-size: 0.97rem;
-    color: var(--ink-muted);
+.nb-hero-sub {
+    font-size: 0.98rem;
+    color: var(--nb-muted);
     line-height: 1.6;
     margin: 0;
+    max-width: 900px;
 }
 
-.kpi-card {
-    background-color: var(--card-white);
-    border: 1px solid var(--hairline);
-    border-radius: 14px;
-    padding: 1.05rem 1.2rem;
-    height: 100%;
-}
-
-.kpi-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.kpi-value {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--forest-dark);
-    margin-top: 0.35rem;
-    line-height: 1.15;
-}
-
-.kpi-note {
-    font-size: 0.8rem;
-    color: var(--sage-mid);
-    margin-top: 0.3rem;
-    font-weight: 500;
-}
-
-.info-card {
-    background-color: var(--card-white);
-    border: 1px solid var(--hairline);
-    border-radius: 16px;
-    padding: 1.35rem 1.45rem;
-    height: 100%;
-}
-
-.valuation-hero {
-    background-color: var(--forest-dark);
-    color: #FAF9F6;
-    border-radius: 16px;
-    padding: 1.5rem 1.6rem;
-    margin-bottom: 0.95rem;
-}
-
-.valuation-label {
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #AFC1B3;
-    font-weight: 600;
-}
-
-.valuation-price {
-    font-size: 2.35rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0.25rem 0 0.35rem 0;
-    line-height: 1.1;
-}
-
-.valuation-range {
-    font-size: 0.88rem;
-    color: #E6E5DF;
-}
-
-.mini-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.65rem;
-    margin-bottom: 0.95rem;
-}
-
-.mini-stat {
-    background-color: var(--card-white);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 0.75rem 0.9rem;
-}
-
-.mini-stat-lbl {
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-    font-weight: 600;
-}
-
-.mini-stat-val {
-    font-size: 1.04rem;
-    font-weight: 700;
-    color: var(--forest-dark);
-    margin-top: 0.2rem;
-}
-
-.feature-pill-box {
-    background-color: var(--card-white);
-    border: 1px solid var(--hairline);
-    border-top: 4px solid var(--forest-dark);
-    border-radius: 12px;
+.nb-kpi {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0px var(--nb-ink);
     padding: 1.05rem 1.15rem;
     height: 100%;
 }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] > label {
-    background-color: transparent;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 0.45rem 0.75rem;
-    margin-bottom: 0.25rem;
-    transition: all 0.15s ease;
+.nb-kpi-tint {
+    background-color: var(--nb-sage-tint);
 }
-section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
-    background-color: #E7E9E3;
-    border-color: #C8CCC4;
+
+.nb-kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--nb-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.nb-kpi-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--nb-ink);
+    margin-top: 0.35rem;
+    line-height: 1.15;
+}
+
+.nb-kpi-note {
+    font-size: 0.8rem;
+    color: var(--nb-forest);
+    margin-top: 0.35rem;
+    font-weight: 600;
+}
+
+.nb-card {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-radius: 6px;
+    box-shadow: 5px 5px 0px var(--nb-ink);
+    padding: 1.35rem 1.45rem;
+    height: 100%;
+}
+
+.nb-menu-card {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-top: 6px solid var(--nb-forest);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0px var(--nb-ink);
+    padding: 1.05rem 1.15rem;
+    height: 100%;
+}
+
+.nb-valuation-box {
+    background-color: var(--nb-forest);
+    color: #FFFFFF;
+    border: 2px solid var(--nb-ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0px var(--nb-ink);
+    padding: 1.45rem 1.55rem;
+    margin-bottom: 1rem;
+}
+
+.nb-val-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #D5E2DA;
+    font-weight: 600;
+}
+
+.nb-val-price {
+    font-size: 2.45rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0.25rem 0 0.4rem 0;
+    line-height: 1.08;
+}
+
+.nb-val-range {
+    display: inline-block;
+    background-color: var(--nb-ink);
+    color: #F4F3EE;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+}
+
+.nb-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.nb-mini-box {
+    background-color: var(--nb-surface);
+    border: 2px solid var(--nb-ink);
+    border-radius: 5px;
+    box-shadow: 3px 3px 0px var(--nb-ink);
+    padding: 0.75rem 0.85rem;
+}
+
+.nb-mini-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.69rem;
+    color: var(--nb-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.nb-mini-val {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--nb-ink);
+    margin-top: 0.22rem;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid var(--nb-ink);
+    margin: 0.9rem 0;
 }
 </style>
 """
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+st.markdown(NEO_BRUTAL_CSS, unsafe_allow_html=True)
 
 
 # ==============================================================================
@@ -248,6 +319,33 @@ def format_rupiah(nilai: float) -> str:
 
 def opt_or_nan(val):
     return np.nan if (val is None or val == OPT_KOSONG) else val
+
+
+def style_plotly_brutal(fig, height: int = 310, x_title: str = "", y_title: str = ""):
+    fig.update_layout(
+        height=height,
+        margin=dict(l=14, r=24, t=28, b=14),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(family="Space Grotesk, sans-serif", color="#161A17", size=12),
+        xaxis=dict(
+            title=x_title,
+            showline=True,
+            linewidth=2,
+            linecolor="#161A17",
+            gridcolor="#E5E3DC",
+            zeroline=False,
+        ),
+        yaxis=dict(
+            title=y_title,
+            showline=True,
+            linewidth=2,
+            linecolor="#161A17",
+            gridcolor="#E5E3DC",
+            zeroline=False,
+        ),
+    )
+    return fig
 
 
 def build_feature_frame(raw_inputs: dict, meta: dict) -> pd.DataFrame:
@@ -305,15 +403,18 @@ meta = load_metadata()
 ev = meta["evaluation"]
 kec_stats = meta["kecamatan_stats"]
 opsi = meta["kategori_opsi"]
-daftar_kecamatan = opsi.get("lokasi_terurut", sorted(kec_stats.keys(), key=lambda k: kec_stats[k]["median_juta"], reverse=True))
+daftar_kecamatan = opsi.get(
+    "lokasi_terurut",
+    sorted(kec_stats.keys(), key=lambda k: kec_stats[k]["median_juta"], reverse=True),
+)
 
 
 # ==============================================================================
-# NAVIGASI SIDEBAR (Penjelasan & Wawasan -> Simulasi -> Prediksi Terakhir)
+# NAVIGASI SIDEBAR
 # ==============================================================================
 with st.sidebar:
-    st.markdown('<div class="ppt-pill">Surabaya Property Valuation</div>', unsafe_allow_html=True)
-    st.markdown("### Menu Aplikasi")
+    st.markdown('<div class="nb-tag">SURABAYA VALUATION</div>', unsafe_allow_html=True)
+    st.markdown("### Navigasi Menu")
     halaman = st.radio(
         "Pilih Halaman",
         [
@@ -325,18 +426,16 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    st.markdown("---")
+    st.markdown("<hr>", unsafe_allow_html=True)
     st.markdown(
         f"""
-        <div class="info-card" style="padding: 1rem 1.05rem;">
-            <div style="font-size: 0.74rem; font-weight: 700; color: #4C6B59; text-transform: uppercase;">
-                Cakupan Data Aplikasi
-            </div>
-            <div style="font-size: 0.84rem; color: #2B302C; line-height: 1.65; margin-top: 0.4rem;">
-                Basis Data: <b>{meta["dataset_rows_clean"]:,} unit</b> rumah<br>
-                Cakupan Lokasi: <b>{len(kec_stats)} kecamatan</b><br>
-                Pembagian Area: <b>5 wilayah kota</b><br>
-                Tingkat Akurasi (R2): <b>{ev["r2_log"]:.2f}</b>
+        <div class="nb-card" style="padding: 1rem 1.05rem; background-color: #FFFFFF;">
+            <div class="nb-kpi-label" style="margin-bottom: 0.45rem;">Ringkasan Basis Data</div>
+            <div style="font-size: 0.86rem; color: #161A17; line-height: 1.7; font-weight: 500;">
+                Sampel Bersih: <b>{meta["dataset_rows_clean"]:,} unit</b><br>
+                Lokasi: <b>{len(kec_stats)} Kecamatan</b><br>
+                Wilayah: <b>5 Zona Kota</b><br>
+                Skor R2: <b>{ev["r2_log"]:.2f}</b>
             </div>
         </div>
         """,
@@ -345,17 +444,18 @@ with st.sidebar:
 
 
 # ==============================================================================
-# HALAMAN 1: TENTANG APLIKASI (KONTEKS DATA SCIENCE & SOLUSI BISNIS)
+# HALAMAN 1: TENTANG APLIKASI
 # ==============================================================================
 if halaman == "Tentang Aplikasi":
     st.markdown(
         """
-        <div class="hero-banner">
-            <div class="ppt-pill">Sistem Pendukung Keputusan Berbasis Data Science</div>
-            <h1 class="hero-title">Valuasi Harga Pasar Rumah Kota Surabaya</h1>
-            <p class="hero-sub">
-                Aplikasi analitik properti untuk menaksir harga pasar wajar rumah residensial di Kota Surabaya secara objektif
-                berdasarkan lokasi kecamatan, dimensi fisik bangunan dan tanah, kondisi hunian, legalitas, serta akses lingkungan.
+        <div class="nb-hero">
+            <div class="nb-tag">DATA SCIENCE DECISION SUPPORT</div>
+            <h1 class="nb-hero-title">Sistem Valuasi Harga Rumah Kota Surabaya</h1>
+            <p class="nb-hero-sub">
+                Platform estimasi nilai pasar wajar hunian residensial di Kota Surabaya berbasis pemodelan prediktif Data Science.
+                Membantu pembeli, pemilik properti, maupun analis kredit memperoleh tolok ukur harga yang objektif berdasarkan
+                lokasi kecamatan, ukuran lahan serta bangunan, kondisi fisik, legalitas, dan akses jalan.
             </p>
         </div>
         """,
@@ -366,10 +466,10 @@ if halaman == "Tentang Aplikasi":
     with k1:
         st.markdown(
             f"""
-            <div class="kpi-card">
-                <div class="kpi-label">Basis Data Properti</div>
-                <div class="kpi-value">{meta["dataset_rows_clean"]:,} unit</div>
-                <div class="kpi-note">Listing rumah terverifikasi di Surabaya</div>
+            <div class="nb-kpi">
+                <div class="nb-kpi-label">Basis Data Properti</div>
+                <div class="nb-kpi-value">{meta["dataset_rows_clean"]:,} Unit</div>
+                <div class="nb-kpi-note">Listing pasar Surabaya terverifikasi</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -377,10 +477,10 @@ if halaman == "Tentang Aplikasi":
     with k2:
         st.markdown(
             f"""
-            <div class="kpi-card">
-                <div class="kpi-label">Cakupan Wilayah</div>
-                <div class="kpi-value">{len(kec_stats)} Kecamatan</div>
-                <div class="kpi-note">Pusat, Barat, Timur, Selatan, Utara</div>
+            <div class="nb-kpi nb-kpi-tint">
+                <div class="nb-kpi-label">Cakupan Wilayah</div>
+                <div class="nb-kpi-value">{len(kec_stats)} Kecamatan</div>
+                <div class="nb-kpi-note">Pusat, Barat, Timur, Selatan, Utara</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -388,10 +488,10 @@ if halaman == "Tentang Aplikasi":
     with k3:
         st.markdown(
             f"""
-            <div class="kpi-card">
-                <div class="kpi-label">Toleransi Kewajaran Pasar</div>
-                <div class="kpi-value">+/- {ev["mape_pct"]:.1f}%</div>
-                <div class="kpi-note">Rentang patokan negosiasi harga</div>
+            <div class="nb-kpi">
+                <div class="nb-kpi-label">Toleransi Kewajaran</div>
+                <div class="nb-kpi-value">+/- {ev["mape_pct"]:.1f}%</div>
+                <div class="nb-kpi-note">Rentang patokan negosiasi harga</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -399,33 +499,31 @@ if halaman == "Tentang Aplikasi":
     with k4:
         st.markdown(
             f"""
-            <div class="kpi-card">
-                <div class="kpi-label">Daya Jelaskan Model</div>
-                <div class="kpi-value">{ev["r2_log"]*100:.1f}%</div>
-                <div class="kpi-note">Variasi harga dijelaskan oleh fitur rumah</div>
+            <div class="nb-kpi nb-kpi-tint">
+                <div class="nb-kpi-label">Daya Jelaskan Fitur</div>
+                <div class="nb-kpi-value">{ev["r2_log"]*100:.1f}%</div>
+                <div class="nb-kpi-note">Variasi harga tertangkap model</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 1.15rem;'></div>", unsafe_allow_html=True)
 
-    c_left, c_right = st.columns([1.15, 1.0], gap="large")
+    c_left, c_right = st.columns([1.1, 1.0], gap="large")
     with c_left:
         st.markdown(
             """
-            <div class="info-card">
-                <h3 style="margin: 0 0 0.7rem 0; color: #2F4538; font-size: 1.15rem;">
-                    Masalah yang Diselesaikan Aplikasi Ini
-                </h3>
-                <p style="color: #2B302C; line-height: 1.65; margin-bottom: 0.8rem;">
-                    Di pasar properti sekunder Kota Surabaya, harga penawaran dua rumah dengan ukuran bangunan dan luas tanah yang mirip
-                    kerap berbeda ratusan juta Rupiah karena penaksiran penjual atau perantara sering kali bersifat subjektif.
+            <div class="nb-card">
+                <div class="nb-kpi-label" style="margin-bottom: 0.45rem;">Latar Belakang Masalah</div>
+                <h3 style="margin: 0 0 0.7rem 0; font-size: 1.18rem;">Mengatasi Penaksiran Harga Subjektif</h3>
+                <p style="color: #161A17; line-height: 1.65; margin-bottom: 0.8rem;">
+                    Pada pasar sekunder properti Surabaya, dua rumah dengan luas tanah dan bangunan serupa kerap dipasarkan dengan selisih
+                    ratusan juta Rupiah karena penetapan harga masih didominasi perkiraan subjektif.
                 </p>
-                <p style="color: #2B302C; line-height: 1.65; margin: 0;">
-                    Sistem ini memanfaatkan pemodelan <b>Data Science (Supervised Regression)</b> untuk mempelajari pola harga dari ribuan listing
-                    historis di Surabaya, sehingga calon pembeli, pemilik rumah, maupun analis properti memiliki acuan nilai pasar yang terukur,
-                    rentang batas wajar negosiasi, serta pembanding posisi harga terhadap kondisi pasar kecamatan terkait.
+                <p style="color: #161A17; line-height: 1.65; margin: 0;">
+                    Dengan mempelajari ribuan data penawaran nyata di Surabaya, sistem ini memberi acuan nilai pasar objektif, batas wajar
+                    negosiasi, serta perbandingan langsung terhadap tingkat harga di kecamatan bersangkutan.
                 </p>
             </div>
             """,
@@ -434,33 +532,31 @@ if halaman == "Tentang Aplikasi":
     with c_right:
         st.markdown(
             """
-            <div class="info-card">
-                <h3 style="margin: 0 0 0.7rem 0; color: #2F4538; font-size: 1.15rem;">
-                    Cakupan Fitur dan Input Fleksibel
-                </h3>
-                <p style="color: #2B302C; line-height: 1.65; margin-bottom: 0.8rem;">
-                    Estimasi dihitung dari kombinasi <b>spesifikasi inti properti</b> (kecamatan, luas tanah, luas bangunan, kamar tidur, kamar mandi)
-                    serta <b>atribut pelengkap</b> seperti kondisi bangunan, lebar akses jalan, sertifikat, daya listrik, lantai, sumber air, arah hadap, dan hook.
+            <div class="nb-card" style="background-color: #EDE8D7;">
+                <div class="nb-kpi-label" style="margin-bottom: 0.45rem;">Fleksibilitas Pengisian</div>
+                <h3 style="margin: 0 0 0.7rem 0; font-size: 1.18rem;">Input Inti & Atribut Opsional</h3>
+                <p style="color: #161A17; line-height: 1.65; margin-bottom: 0.8rem;">
+                    Kalkulator hanya mewajibkan lima informasi utama: <b>kecamatan, luas tanah, luas bangunan, kamar tidur, dan kamar mandi</b>.
                 </p>
-                <p style="color: #2B302C; line-height: 1.65; margin: 0;">
-                    Apabila informasi atribut pelengkap belum diketahui, pengguna tetap dapat mengosongkannya dengan memilih
-                    <b>Tidak Diketahui (Otomatis Sistem)</b>; sistem akan menanganinya otomatis menggunakan nilai tipikal pasar Surabaya.
+                <p style="color: #161A17; line-height: 1.65; margin: 0;">
+                    Atribut tambahan seperti lebar jalan, daya listrik, jumlah lantai, kondisi bangunan, atau sertifikat dapat dikosongkan
+                    lewat pilihan <b>Tidak Diketahui (Otomatis Sistem)</b> apabila detail rumah belum tersedia.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 1.15rem;'></div>", unsafe_allow_html=True)
     f1, f2, f3 = st.columns(3, gap="medium")
     with f1:
         st.markdown(
             """
-            <div class="feature-pill-box">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #4C6B59; text-transform: uppercase;">Menu 2</div>
-                <div style="font-size: 1.02rem; font-weight: 700; color: #2F4538; margin: 0.25rem 0 0.4rem 0;">Wawasan Pasar Surabaya</div>
-                <div style="font-size: 0.85rem; color: #5A625C; line-height: 1.5;">
-                    Jelajahi perbedaan harga median, rentang kuartil, serta harga per meter persegi di seluruh 27 kecamatan dan 5 wilayah Surabaya.
+            <div class="nb-menu-card">
+                <div class="nb-kpi-label">02 / Eksplorasi</div>
+                <div style="font-size: 1.05rem; font-weight: 700; margin: 0.3rem 0 0.45rem 0;">Wawasan Pasar Surabaya</div>
+                <div style="font-size: 0.86rem; color: #4A514C; line-height: 1.55;">
+                    Bandingkan median harga, kuartil Q1-Q3, serta harga per m2 di 27 kecamatan dan faktor penggerak nilai rumah.
                 </div>
             </div>
             """,
@@ -469,11 +565,11 @@ if halaman == "Tentang Aplikasi":
     with f2:
         st.markdown(
             """
-            <div class="feature-pill-box">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #4C6B59; text-transform: uppercase;">Menu 3</div>
-                <div style="font-size: 1.02rem; font-weight: 700; color: #2F4538; margin: 0.25rem 0 0.4rem 0;">Simulasi What-If</div>
-                <div style="font-size: 0.85rem; color: #5A625C; line-height: 1.5;">
-                    Uji dampak perluasan luas bangunan terhadap kenaikan nilai properti serta bandingkan estimasi unit identik antar-kecamatan.
+            <div class="nb-menu-card">
+                <div class="nb-kpi-label">03 / Eksperimen</div>
+                <div style="font-size: 1.05rem; font-weight: 700; margin: 0.3rem 0 0.45rem 0;">Simulasi What-If</div>
+                <div style="font-size: 0.86rem; color: #4A514C; line-height: 1.55;">
+                    Ukur proyeksi kenaikan harga akibat renovasi perluasan bangunan serta bandingkan properti identik lintas kecamatan.
                 </div>
             </div>
             """,
@@ -482,11 +578,11 @@ if halaman == "Tentang Aplikasi":
     with f3:
         st.markdown(
             """
-            <div class="feature-pill-box">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #4C6B59; text-transform: uppercase;">Menu 4</div>
-                <div style="font-size: 1.02rem; font-weight: 700; color: #2F4538; margin: 0.25rem 0 0.4rem 0;">Prediksi Harga Rumah</div>
-                <div style="font-size: 0.85rem; color: #5A625C; line-height: 1.5;">
-                    Masukkan karakteristik rumah secara langsung untuk memperoleh estimasi harga pasar wajar dan perbandingan terhadap pasar lokalnya.
+            <div class="nb-menu-card">
+                <div class="nb-kpi-label">04 / Valuasi</div>
+                <div style="font-size: 1.05rem; font-weight: 700; margin: 0.3rem 0 0.45rem 0;">Prediksi Harga Rumah</div>
+                <div style="font-size: 0.86rem; color: #4A514C; line-height: 1.55;">
+                    Hitung estimasi harga wajar properti Anda beserta rentang kewajaran pasar dan posisinya di kecamatan terpilih.
                 </div>
             </div>
             """,
@@ -499,7 +595,7 @@ if halaman == "Tentang Aplikasi":
 # ==============================================================================
 elif halaman == "Wawasan Pasar Surabaya":
     st.markdown("## Wawasan Pasar & Faktor Penggerak Harga Surabaya")
-    st.caption("Gambaran struktur harga properti di 5 wilayah dan 27 kecamatan Surabaya beserta faktor dominan penentu nilai hunian.")
+    st.caption("Peta variasi harga residensial pada 5 wilayah dan 27 kecamatan Surabaya beserta faktor paling menentukan nilai rumah.")
 
     w_col1, w_col2 = st.columns([1.0, 1.0], gap="large")
     df_w = pd.DataFrame.from_dict(kec_stats, orient="index").reset_index().rename(columns={"index": "Kecamatan"})
@@ -507,7 +603,7 @@ elif halaman == "Wawasan Pasar Surabaya":
 
     with w_col1:
         with st.container(border=True):
-            st.markdown("#### Median Harga per Wilayah Surabaya")
+            st.markdown("#### Median Harga per Wilayah")
             wil_sum = df_w.groupby("wilayah", as_index=False).agg(
                 Jumlah_Unit=("count", "sum"),
                 Median_Juta=("median_juta", "median"),
@@ -520,20 +616,17 @@ elif halaman == "Wawasan Pasar Surabaya":
                 text=wil_sum["Median_Juta"].map(lambda v: f"Rp {v/1000:.2f} M"),
                 color_discrete_sequence=["#2F4538"],
             )
-            fig_w.update_layout(
-                height=320,
-                margin=dict(l=10, r=25, t=10, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                xaxis_title="Median Harga Kecamatan (Juta Rp)",
-                yaxis_title="",
+            fig_w.update_traces(
+                textposition="outside",
+                marker_line_color="#161A17",
+                marker_line_width=1.5,
             )
-            fig_w.update_traces(textposition="outside")
+            style_plotly_brutal(fig_w, height=320, x_title="Median Harga Kecamatan (Juta Rp)")
             st.plotly_chart(fig_w, use_container_width=True)
 
     with w_col2:
         with st.container(border=True):
-            st.markdown("#### Faktor Paling Berpengaruh Terhadap Harga")
+            st.markdown("#### Faktor Paling Mempengaruhi Harga")
             imp_df = pd.DataFrame(meta["top_features"]).sort_values("importance", ascending=True)
             label_ramah = {
                 "efisiensi_ruang": "Kombinasi Luas Bangunan & Tanah",
@@ -555,22 +648,16 @@ elif halaman == "Wawasan Pasar Surabaya":
                 x="importance",
                 y="Faktor",
                 orientation="h",
-                color_discrete_sequence=["#4C6B59"],
+                color_discrete_sequence=["#7E9987"],
             )
-            fig_imp.update_layout(
-                height=320,
-                margin=dict(l=10, r=20, t=10, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                xaxis_title="Kontribusi Relatif Penentu Harga",
-                yaxis_title="",
-            )
+            fig_imp.update_traces(marker_line_color="#161A17", marker_line_width=1.5)
+            style_plotly_brutal(fig_imp, height=320, x_title="Kontribusi Relatif Penentu Harga")
             st.plotly_chart(fig_imp, use_container_width=True)
 
     with st.container(border=True):
         st.markdown("#### Statistik Harga Pasar Per Kecamatan")
         wilayah_list = ["Semua Wilayah"] + sorted(df_w["wilayah"].unique().tolist())
-        wil_filter = st.selectbox("Filter Wilayah Kota Surabaya", options=wilayah_list, index=0)
+        wil_filter = st.selectbox("Filter Wilayah Surabaya", options=wilayah_list, index=0)
         df_view = df_w if wil_filter == "Semua Wilayah" else df_w[df_w["wilayah"] == wil_filter]
         df_view = df_view.sort_values("median_juta", ascending=False)
 
@@ -584,18 +671,15 @@ elif halaman == "Wawasan Pasar Surabaya":
                 color="wilayah",
                 orientation="h",
                 text=top_v["median_juta"].map(lambda v: f"Rp {v/1000:.2f} M"),
-                color_discrete_sequence=["#2F4538", "#4C6B59", "#7E9987", "#AFC1B3", "#5A625C"],
+                color_discrete_sequence=["#2F4538", "#4C6B59", "#7E9987", "#C5D2C8", "#DFD7C2"],
             )
-            fig_kec.update_layout(
-                height=420,
-                margin=dict(l=10, r=25, t=10, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                xaxis_title="Median Harga (Juta Rp)",
-                yaxis_title="",
-                legend_title="Wilayah",
+            fig_kec.update_traces(
+                textposition="outside",
+                marker_line_color="#161A17",
+                marker_line_width=1.2,
             )
-            fig_kec.update_traces(textposition="outside")
+            style_plotly_brutal(fig_kec, height=420, x_title="Median Harga (Juta Rp)")
+            fig_kec.update_layout(legend_title="Wilayah")
             st.plotly_chart(fig_kec, use_container_width=True)
 
         with k_col2:
@@ -618,7 +702,7 @@ elif halaman == "Wawasan Pasar Surabaya":
 elif halaman == "Simulasi What-If":
     st.markdown("## Simulasi What-If: Sensitivitas Luas & Lokasi")
     st.caption(
-        "Uji dampak perluasan luas bangunan terhadap kenaikan nilai properti serta bandingkan estimasi rumah identik di beberapa kecamatan."
+        "Uji proyeksi perubahan nilai rumah ketika luas bangunan ditambah atau ketika spesifikasi identik dibandingkan antar-kecamatan."
     )
 
     base_p = st.session_state.get(
@@ -670,19 +754,20 @@ elif halaman == "Simulasi What-If":
                 markers=True,
                 color_discrete_sequence=["#2F4538"],
             )
-            fig_k.update_traces(line=dict(width=3), marker=dict(size=8, color="#4C6B59"))
-            fig_k.update_layout(
-                height=310,
-                margin=dict(l=15, r=15, t=20, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                xaxis_title="Total Luas Bangunan (m2)",
-                yaxis_title="Estimasi Nilai (Miliar Rp)",
+            fig_k.update_traces(
+                line=dict(width=3),
+                marker=dict(size=9, color="#DFD7C2", line=dict(width=2, color="#161A17")),
             )
+            style_plotly_brutal(fig_k, height=310, x_title="Total Luas Bangunan (m2)", y_title="Estimasi Nilai (Miliar Rp)")
             st.plotly_chart(fig_k, use_container_width=True)
-            st.info(
-                f"Ekspansi +{maks_ekspansi} m2 di {kec_sim.title()} (dari {int(lb_base)} m2 ke {int(lb_base + maks_ekspansi)} m2) "
-                f"memproyeksikan kenaikan nilai sekitar +Rp {kenaikan_total_jt:,.0f} Juta."
+            st.markdown(
+                f"""
+                <div class="nb-card" style="padding: 0.75rem 0.95rem; background-color: #DCE5DF; box-shadow: 3px 3px 0px #161A17;">
+                    Ekspansi <b>+{maks_ekspansi} m2</b> di <b>{kec_sim.title()}</b> (dari {int(lb_base)} m2 ke {int(lb_base + maks_ekspansi)} m2)
+                    memproyeksikan kenaikan nilai sekitar <b>+Rp {kenaikan_total_jt:,.0f} Juta</b>.
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
     with sim_c2:
@@ -715,38 +800,35 @@ elif halaman == "Simulasi What-If":
                 color="Wilayah",
                 orientation="h",
                 text=df_cmp["Estimasi_Miliar"].map(lambda v: f"Rp {v:,.2f} M"),
-                color_discrete_sequence=["#2F4538", "#4C6B59", "#7E9987", "#AFC1B3", "#5A625C"],
+                color_discrete_sequence=["#2F4538", "#4C6B59", "#7E9987", "#C5D2C8", "#DFD7C2"],
             )
-            fig_cmp.update_layout(
-                height=310,
-                margin=dict(l=15, r=25, t=20, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                xaxis_title="Taksiran Harga (Miliar Rp)",
-                yaxis_title="",
-                legend_title="Wilayah",
+            fig_cmp.update_traces(
+                textposition="outside",
+                marker_line_color="#161A17",
+                marker_line_width=1.4,
             )
-            fig_cmp.update_traces(textposition="outside")
+            style_plotly_brutal(fig_cmp, height=310, x_title="Taksiran Harga (Miliar Rp)")
+            fig_cmp.update_layout(legend_title="Wilayah")
             st.plotly_chart(fig_cmp, use_container_width=True)
             st.caption(
-                f"Seluruh kecamatan dibandingkan pada profil seragam: LT {int(lt_base)} m2, LB {int(lb_base)} m2, {int(base_p['kamar_tidur'])} KT, {int(lantai_base)} lantai."
+                f"Profil seragam: LT {int(lt_base)} m2, LB {int(lb_base)} m2, {int(base_p['kamar_tidur'])} KT, {int(lantai_base)} lantai."
             )
 
 
 # ==============================================================================
-# HALAMAN 4 (TERAKHIR): PREDIKSI HARGA RUMAH (SEMUA INPUT LANGSUNG + OPSIONAL KOSONG)
+# HALAMAN 4 (TERAKHIR): PREDIKSI HARGA RUMAH
 # ==============================================================================
 else:
     st.markdown("## Prediksi Harga Wajar Rumah Surabaya")
     st.caption(
-        "Seluruh dropdown diurutkan dari dampak kenaikan harga tertinggi ke terendah. Atribut opsional boleh dikosongkan dengan memilih 'Tidak Diketahui (Otomatis Sistem)'."
+        "Dropdown diurutkan dari dampak kenaikan harga tertinggi ke terendah. Atribut opsional boleh dikosongkan melalui opsi 'Tidak Diketahui (Otomatis Sistem)'."
     )
 
     col_inp, col_out = st.columns([1.22, 1.0], gap="large")
 
     with col_inp:
         with st.container(border=True):
-            st.markdown("#### Spesifikasi Inti (Wajib Diisi)")
+            st.markdown("#### 1. Spesifikasi Inti (Wajib Diisi)")
             default_kec_idx = daftar_kecamatan.index("rungkut") if "rungkut" in daftar_kecamatan else 0
             kec_pilih = st.selectbox(
                 "Kecamatan Lokasi (Urut Median Harga Tertinggi - Terendah)",
@@ -761,8 +843,8 @@ else:
             kamar_tidur = w3.number_input("Kamar Tidur", min_value=1, max_value=12, value=3, step=1)
             kamar_mandi = w4.number_input("Kamar Mandi", min_value=1, max_value=10, value=2, step=1)
 
-            st.markdown("---")
-            st.markdown("#### Spesifikasi Pelengkap (Opsional - Bisa Dikosongkan)")
+            st.markdown("<hr>", unsafe_allow_html=True)
+            st.markdown("#### 2. Spesifikasi Pelengkap (Opsional - Boleh Kosong)")
 
             def opsi_dropdown(key_name, fallback):
                 base_list = opsi.get(key_name, fallback)
@@ -826,17 +908,16 @@ else:
             tamu_list = opsi_dropdown("ruang_tamu", ["Ya", "Tidak"])
             tamu_pilih = o9.selectbox("Ruang Tamu", options=tamu_list, index=0)
 
-            makan_net_col1, makan_net_col2 = st.columns(2)
+            o10, o11 = st.columns(2)
             makan_list = opsi_dropdown("ruang_makan", ["Ya", "Tidak"])
-            makan_pilih = makan_net_col1.selectbox("Ruang Makan", options=makan_list, index=0)
+            makan_pilih = o10.selectbox("Ruang Makan", options=makan_list, index=0)
 
             net_list = opsi_dropdown("terjangkau_internet", ["Ya", "Tidak"])
-            net_pilih = makan_net_col2.selectbox("Akses Internet", options=net_list, index=0)
+            net_pilih = o11.selectbox("Akses Internet", options=net_list, index=0)
 
             st.caption(
-                "Catatan imputasi otomatis: jika atribut opsional dipilih 'Tidak Diketahui (Otomatis Sistem)', "
-                "fitur numerik (daya listrik, jumlah lantai) otomatis diisi dengan nilai median pasar Surabaya, "
-                "sedangkan atribut kategori diisi otomatis menggunakan nilai yang paling umum (modus) di pasar."
+                "Pengisian otomatis untuk opsi 'Tidak Diketahui (Otomatis Sistem)': atribut numerik (daya listrik, jumlah lantai) "
+                "diisi memakai nilai median pasar Surabaya, sedangkan atribut kategori diisi memakai kategori terbanyak (modus)."
             )
 
         profil_aktif = {
@@ -874,11 +955,11 @@ else:
 
         st.markdown(
             f"""
-            <div class="valuation-hero">
-                <div class="valuation-label">Taksiran Nilai Pasar Wajar - {kec_pilih.title()} ({info_k["wilayah"]})</div>
-                <div class="valuation-price">{format_rupiah(pred_rp)}</div>
-                <div class="valuation-range">
-                    Rentang Kewajaran Pasar (+/-{ev["mape_pct"]:.1f}%): <b>{format_rupiah(bawah_rp)} - {format_rupiah(atas_rp)}</b>
+            <div class="nb-valuation-box">
+                <div class="nb-val-tag">Taksiran Nilai Pasar Wajar - {kec_pilih.title()} ({info_k["wilayah"]})</div>
+                <div class="nb-val-price">{format_rupiah(pred_rp)}</div>
+                <div class="nb-val-range">
+                    Rentang Wajar (+/-{ev["mape_pct"]:.1f}%): {format_rupiah(bawah_rp)} - {format_rupiah(atas_rp)}
                 </div>
             </div>
             """,
@@ -887,18 +968,18 @@ else:
 
         st.markdown(
             f"""
-            <div class="mini-stat-grid">
-                <div class="mini-stat">
-                    <div class="mini-stat-lbl">Estimasi Harga / m2</div>
-                    <div class="mini-stat-val">Rp {harga_m2_bg/1e6:,.1f} jt</div>
+            <div class="nb-mini-grid">
+                <div class="nb-mini-box">
+                    <div class="nb-mini-lbl">Harga / m2</div>
+                    <div class="nb-mini-val">Rp {harga_m2_bg/1e6:,.1f} jt</div>
                 </div>
-                <div class="mini-stat">
-                    <div class="mini-stat-lbl">Median {kec_pilih.title()}</div>
-                    <div class="mini-stat-val">{format_rupiah(median_kec_rp)}</div>
+                <div class="nb-mini-box">
+                    <div class="nb-mini-lbl">Median {kec_pilih.title()}</div>
+                    <div class="nb-mini-val">{format_rupiah(median_kec_rp)}</div>
                 </div>
-                <div class="mini-stat">
-                    <div class="mini-stat-lbl">Selisih vs Median</div>
-                    <div class="mini-stat-val">{diff_pct:+.1f}%</div>
+                <div class="nb-mini-box">
+                    <div class="nb-mini-lbl">vs Median</div>
+                    <div class="nb-mini-val">{diff_pct:+.1f}%</div>
                 </div>
             </div>
             """,
@@ -909,7 +990,7 @@ else:
             bench_df = pd.DataFrame({
                 "Kategori": ["Kuartil Bawah (Q1)", "Median Kecamatan", "Kuartil Atas (Q3)", "Taksiran Unit Ini"],
                 "Nilai_Miliar": [q1_kec_rp / 1e9, median_kec_rp / 1e9, q3_kec_rp / 1e9, pred_rp / 1e9],
-                "Warna": ["#AFC1B3", "#7E9987", "#4C6B59", "#2F4538"],
+                "Warna": ["#DFD7C2", "#AFC1B3", "#7E9987", "#2F4538"],
             })
             fig_b = px.bar(
                 bench_df,
@@ -919,32 +1000,31 @@ else:
                 color_discrete_map={r["Kategori"]: r["Warna"] for _, r in bench_df.iterrows()},
                 text=bench_df["Nilai_Miliar"].map(lambda v: f"Rp {v:,.2f} M"),
             )
+            fig_b.update_traces(
+                textposition="outside",
+                marker_line_color="#161A17",
+                marker_line_width=1.5,
+            )
+            style_plotly_brutal(fig_b, height=275, y_title="Harga (Miliar Rp)")
             fig_b.update_layout(
                 showlegend=False,
-                height=265,
-                margin=dict(l=15, r=15, t=28, b=10),
-                paper_bgcolor="#FAF9F6",
-                plot_bgcolor="#FAF9F6",
-                yaxis_title="Harga (Miliar Rp)",
-                xaxis_title="",
                 title=dict(
-                    text=f"Posisi Valuasi Terhadap Pasar {kec_pilih.title()} (n={info_k['count']} unit)",
-                    font=dict(size=13, color="#2F4538"),
+                    text=f"Posisi Terhadap Pasar {kec_pilih.title()} (n={info_k['count']} unit)",
+                    font=dict(size=13, color="#161A17"),
                 ),
             )
-            fig_b.update_traces(textposition="outside")
             st.plotly_chart(fig_b, use_container_width=True)
 
             rasio_bt = luas_bangunan / max(1, luas_tanah)
             catatan_pos = (
-                "berada pada segmen premium (di atas kuartil atas Q3) di kecamatan ini"
+                "segmen premium (di atas kuartil atas Q3)"
                 if pred_rp > q3_kec_rp
-                else "berada pada rentang inti (Q1 - Q3) pasar di kecamatan ini"
+                else "rentang inti (Q1 - Q3)"
                 if pred_rp >= q1_kec_rp
-                else "berada di segmen terjangkau (di bawah kuartil bawah Q1) di kecamatan ini"
+                else "segmen terjangkau (di bawah kuartil bawah Q1)"
             )
             st.markdown(
-                f"Dengan rasio kepadatan bangunan **{rasio_bt:.2f}x** ({luas_bangunan} m2 bangunan di atas {luas_tanah} m2 tanah) "
-                f"dan taksiran **Rp {harga_m2_bg/1e6:,.1f} jt/m2** (median kecamatan Rp {info_k['median_m2_juta']:,.1f} jt/m2), "
-                f"valuasi rumah ini **{catatan_pos}**."
+                f"Rasio kepadatan bangunan **{rasio_bt:.2f}x** ({luas_bangunan} m2 / {luas_tanah} m2 tanah) "
+                f"dengan estimasi **Rp {harga_m2_bg/1e6:,.1f} jt/m2** (median kecamatan Rp {info_k['median_m2_juta']:,.1f} jt/m2), "
+                f"menempatkan unit ini pada **{catatan_pos}** di {kec_pilih.title()}."
             )
