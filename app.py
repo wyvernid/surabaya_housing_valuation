@@ -368,6 +368,7 @@ def build_feature_frame(raw_inputs: dict, meta: dict) -> pd.DataFrame:
 
     row = dict(raw_inputs)
     row["lokasi"] = lokasi_clean
+    row.setdefault("kondisi_perabotan", "Unfurnished")
     row["wilayah"] = meta.get("wilayah_map", {}).get(lokasi_clean, "lainnya")
     row["skor_kondisi"] = kondisi_map.get(raw_inputs.get("kondisi_properti"), np.nan)
     row["lebar_jalan_mobil"] = jalan_map.get(raw_inputs.get("lebar_jalan"), np.nan)
@@ -382,7 +383,11 @@ def build_feature_frame(raw_inputs: dict, meta: dict) -> pd.DataFrame:
     row["efisiensi_ruang"] = lb + 0.5 * lt
 
     ordered = {col: row.get(col, np.nan) for col in meta["feature_order"]}
-    return pd.DataFrame([ordered])
+    df_out = pd.DataFrame([ordered])
+    for c_cat in meta.get("fitur_kategorikal", []):
+        if c_cat in df_out.columns:
+            df_out[c_cat] = df_out[c_cat].astype("object")
+    return df_out
 
 
 def predict_price(raw_inputs: dict, model, meta: dict) -> float:
@@ -639,6 +644,15 @@ elif halaman == "Wawasan Pasar Surabaya":
                 "rasio_bangunan_tanah": "Rasio Bangunan / Tanah",
                 "luas_per_kamar": "Rata-rata Luas per Kamar",
                 "luas_bangunan": "Luas Bangunan (m2)",
+                "total_kamar": "Total Kamar (Tidur + Mandi)",
+                "kamar_tidur": "Jumlah Kamar Tidur",
+                "lantai": "Jumlah Lantai",
+                "kondisi_properti": "Kondisi Bangunan",
+                "lebar_jalan": "Akses Lebar Jalan",
+                "sertifikat": "Legalitas Sertifikat",
+                "sumber_air": "Sumber Air",
+                "hadap": "Arah Hadap",
+                "hook": "Posisi Hook",
                 "skor_kondisi": "Kondisi Bangunan",
                 "lebar_jalan_mobil": "Akses Lebar Jalan",
             }
