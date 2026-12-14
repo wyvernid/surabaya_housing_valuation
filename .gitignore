@@ -1,0 +1,10 @@
+# Abaikan file lokal, materi, PDF, notebook, dan dataset mentah yang tidak dipakai saat runtime Streamlit
+Materi/
+dataset/
+*.pdf
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
