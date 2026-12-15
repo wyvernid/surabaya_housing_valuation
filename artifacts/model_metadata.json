@@ -86,140 +86,132 @@
   },
   "best_params": {
     "subsample": 0.85,
-    "reg_lambda": 1.5,
+    "reg_lambda": 1.0,
     "reg_alpha": 0.1,
-    "n_estimators": 1050,
+    "n_estimators": 1000,
     "min_child_weight": 3,
     "max_depth": 9,
-    "learning_rate": 0.025,
+    "learning_rate": 0.03,
     "colsample_bytree": 0.85
   },
   "cv_comparison": [
     {
       "Model": "XGBoost",
-      "RMSE Train (log)": 0.2284,
-      "RMSE log (CV mean)": 0.3135,
-      "RMSE log (CV std)": 0.0084,
-      "MAE log (CV mean)": 0.2087,
-      "R2 (CV mean)": 0.7708,
-      "Val MAE (Rp juta)": 557.5506
+      "RMSE Train (log)": 0.2483,
+      "RMSE log (5-Fold CV)": 0.3138,
+      "MAE log (5-Fold CV)": 0.2101,
+      "MAE (5-Fold CV, Rp juta)": 632.7212,
+      "R2 (5-Fold CV)": 0.7704
     },
     {
       "Model": "Random Forest",
       "RMSE Train (log)": 0.188,
-      "RMSE log (CV mean)": 0.3149,
-      "RMSE log (CV std)": 0.0115,
-      "MAE log (CV mean)": 0.211,
-      "R2 (CV mean)": 0.7687,
-      "Val MAE (Rp juta)": 559.1255
+      "RMSE log (5-Fold CV)": 0.3149,
+      "MAE log (5-Fold CV)": 0.211,
+      "MAE (5-Fold CV, Rp juta)": 643.0109,
+      "R2 (5-Fold CV)": 0.7687
     },
     {
       "Model": "Gradient Boosting",
       "RMSE Train (log)": 0.2778,
-      "RMSE log (CV mean)": 0.3211,
-      "RMSE log (CV std)": 0.0095,
-      "MAE log (CV mean)": 0.2273,
-      "R2 (CV mean)": 0.7595,
-      "Val MAE (Rp juta)": 602.0129
+      "RMSE log (5-Fold CV)": 0.3211,
+      "MAE log (5-Fold CV)": 0.2273,
+      "MAE (5-Fold CV, Rp juta)": 683.9334,
+      "R2 (5-Fold CV)": 0.7595
     },
     {
       "Model": "SVR (RBF)",
       "RMSE Train (log)": 0.2775,
-      "RMSE log (CV mean)": 0.329,
-      "RMSE log (CV std)": 0.0095,
-      "MAE log (CV mean)": 0.2289,
-      "R2 (CV mean)": 0.7474,
-      "Val MAE (Rp juta)": 632.0424
+      "RMSE log (5-Fold CV)": 0.329,
+      "MAE log (5-Fold CV)": 0.2289,
+      "MAE (5-Fold CV, Rp juta)": 697.1331,
+      "R2 (5-Fold CV)": 0.7474
     },
     {
       "Model": "Ridge Regression",
       "RMSE Train (log)": 0.3342,
-      "RMSE log (CV mean)": 0.3406,
-      "RMSE log (CV std)": 0.0114,
-      "MAE log (CV mean)": 0.245,
-      "R2 (CV mean)": 0.7294,
-      "Val MAE (Rp juta)": 670.0242
+      "RMSE log (5-Fold CV)": 0.3406,
+      "MAE log (5-Fold CV)": 0.245,
+      "MAE (5-Fold CV, Rp juta)": 737.1544,
+      "R2 (5-Fold CV)": 0.7294
     },
     {
       "Model": "Decision Tree",
       "RMSE Train (log)": 0.2592,
-      "RMSE log (CV mean)": 0.3679,
-      "RMSE log (CV std)": 0.0109,
-      "MAE log (CV mean)": 0.2555,
-      "R2 (CV mean)": 0.6842,
-      "Val MAE (Rp juta)": 711.5222
+      "RMSE log (5-Fold CV)": 0.3679,
+      "MAE log (5-Fold CV)": 0.2555,
+      "MAE (5-Fold CV, Rp juta)": 767.841,
+      "R2 (5-Fold CV)": 0.6842
     },
     {
       "Model": "KNN Regressor",
       "RMSE Train (log)": 0.0782,
-      "RMSE log (CV mean)": 0.3534,
-      "RMSE log (CV std)": 0.0096,
-      "MAE log (CV mean)": 0.2556,
-      "R2 (CV mean)": 0.709,
-      "Val MAE (Rp juta)": 701.2049
+      "RMSE log (5-Fold CV)": 0.3534,
+      "MAE log (5-Fold CV)": 0.2556,
+      "MAE (5-Fold CV, Rp juta)": 773.7579,
+      "R2 (5-Fold CV)": 0.709
     },
     {
       "Model": "Baseline (Median)",
       "RMSE Train (log)": 0.6619,
-      "RMSE log (CV mean)": 0.6622,
-      "RMSE log (CV std)": 0.0153,
-      "MAE log (CV mean)": 0.5259,
-      "R2 (CV mean)": -0.0215,
-      "Val MAE (Rp juta)": 1435.7412
+      "RMSE log (5-Fold CV)": 0.6622,
+      "MAE log (5-Fold CV)": 0.5259,
+      "MAE (5-Fold CV, Rp juta)": 1487.763,
+      "R2 (5-Fold CV)": -0.0215
     }
   ],
   "evaluation": {
-    "mae_juta": 472.82,
-    "medae_juta": 212.68,
-    "rmse_juta": 948.07,
-    "mape_pct": 17.57,
-    "r2_log": 0.8351,
-    "r2_rp": 0.7826,
+    "mae_juta": 477.32,
+    "medae_juta": 227.87,
+    "rmse_juta": 955.42,
+    "mape_pct": 17.72,
+    "r2_log": 0.835,
+    "r2_rp": 0.7792,
     "baseline_mae_juta": 1299.71,
-    "before_tuning_mae_juta": 499.61,
-    "improvement_vs_baseline_pct": 63.62,
-    "val_mae_juta": 530.08
+    "before_tuning_mae_juta": 504.61,
+    "improvement_vs_baseline_pct": 63.28,
+    "val_mae_juta": 534.95
   },
   "top_features": [
     {
       "fitur": "luas_tanah",
-      "importance": 0.2982
+      "importance": 0.2925
     },
     {
       "fitur": "luas_bangunan",
-      "importance": 0.1035
+      "importance": 0.1029
     },
     {
       "fitur": "lokasi",
-      "importance": 0.0571
+      "importance": 0.0598
     },
     {
       "fitur": "kamar_mandi",
-      "importance": 0.0375
+      "importance": 0.0372
     },
     {
       "fitur": "daya_listrik",
-      "importance": 0.0178
-    },
-    {
-      "fitur": "lantai",
-      "importance": 0.0091
+      "importance": 0.0207
     },
     {
       "fitur": "rasio_bangunan_tanah",
-      "importance": 0.0089
+      "importance": 0.0116
+    },
+    {
+      "fitur": "lantai",
+      "importance": 0.0095
     },
     {
       "fitur": "kamar_tidur",
-      "importance": 0.0081
+      "importance": 0.0058
     },
     {
-      "fitur": "total_kamar",
-      "importance": 0.003
+      "fitur": "sertifikat",
+      "importance": 0.0032
     },
     {
       "fitur": "kondisi_properti",
-      "importance": 0.0028
+      "importance": 0.003
     }
   ],
   "kecamatan_stats": {
@@ -448,25 +440,25 @@
       "SHM - Sertifikat Hak Milik"
     ],
     "ruang_makan": [
-      "Tidak",
-      "Ya"
-    ],
-    "ruang_tamu": [
       "Ya",
       "Tidak"
+    ],
+    "ruang_tamu": [
+      "Tidak",
+      "Ya"
     ],
     "kondisi_perabotan": [
       "Unfurnished",
       "Semi Furnished"
     ],
     "hadap": [
-      "Utara",
       "Timur Laut",
-      "Barat Daya",
-      "Tenggara",
+      "Utara",
       "Barat",
-      "Timur",
+      "Barat Daya",
       "Selatan",
+      "Tenggara",
+      "Timur",
       "Barat Laut"
     ],
     "terjangkau_internet": [
@@ -487,13 +479,13 @@
       "Sumur Pompa"
     ],
     "hook": [
-      "Ya",
-      "Tidak"
+      "Tidak",
+      "Ya"
     ],
     "kondisi_properti": [
       "Baru",
-      "Bagus Sekali",
       "Bagus",
+      "Bagus Sekali",
       "Sudah Renovasi",
       "Butuh Renovasi"
     ],
